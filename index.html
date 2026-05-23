@@ -261,9 +261,231 @@
     .save-btn:hover {
       opacity: 0.9;
     }
+
+    /* 프로젝트 stat 클릭 스타일 */
+    .stat.clickable {
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .stat.clickable:hover {
+      background: #f3f4f6;
+    }
+
+    .stat.clickable .stat-value {
+      color: #667eea;
+    }
+
+    /* 모달 오버레이 */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* 모달 창 */
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: 360px;
+      max-height: 80vh;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      animation: slideUp 0.25s ease;
+      overflow: hidden;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .modal-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e1e2e;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      color: #9ca3af;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .modal-close:hover {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* 프로젝트 카드 */
+    .project-card {
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: default;
+    }
+
+    .project-card:hover {
+      border-color: #667eea;
+      box-shadow: 0 4px 14px rgba(102, 126, 234, 0.15);
+    }
+
+    .project-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e1e2e;
+      margin-bottom: 4px;
+    }
+
+    .project-card-desc {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .project-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .project-lang {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .lang-js   { background: #fef9c3; color: #92400e; }
+    .lang-py   { background: #dbeafe; color: #1e40af; }
+    .lang-html { background: #fee2e2; color: #991b1b; }
+    .lang-ts   { background: #e0e7ff; color: #3730a3; }
+    .lang-etc  { background: #f3f4f6; color: #6b7280; }
+
+    .project-stars {
+      font-size: 12px;
+      color: #9ca3af;
+    }
   </style>
 </head>
 <body>
+
+  <!-- 프로젝트 모달 -->
+  <div class="modal-overlay" id="projects-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">프로젝트 목록</h2>
+        <button class="modal-close" id="modal-close-btn" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="project-card">
+          <div class="project-card-title">포트폴리오 웹사이트</div>
+          <div class="project-card-desc">개인 포트폴리오 및 블로그 사이트. 다크모드와 반응형 레이아웃을 지원합니다.</div>
+          <div class="project-card-footer">
+            <span class="project-lang lang-html">HTML/CSS</span>
+            <span class="project-stars">⭐ 24</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-card-title">TodoList App</div>
+          <div class="project-card-desc">로컬 스토리지를 활용한 드래그 앤 드롭 할 일 관리 앱입니다.</div>
+          <div class="project-card-footer">
+            <span class="project-lang lang-js">JavaScript</span>
+            <span class="project-stars">⭐ 41</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-card-title">날씨 대시보드</div>
+          <div class="project-card-desc">OpenWeather API를 이용한 실시간 날씨 확인 및 7일 예보 시각화 앱.</div>
+          <div class="project-card-footer">
+            <span class="project-lang lang-ts">TypeScript</span>
+            <span class="project-stars">⭐ 18</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-card-title">이미지 분류기</div>
+          <div class="project-card-desc">TensorFlow를 활용한 CNN 기반 이미지 분류 모델 및 웹 데모.</div>
+          <div class="project-card-footer">
+            <span class="project-lang lang-py">Python</span>
+            <span class="project-stars">⭐ 53</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-card-title">채팅 애플리케이션</div>
+          <div class="project-card-desc">WebSocket 기반 실시간 멀티룸 채팅 앱. 이모지와 파일 공유를 지원합니다.</div>
+          <div class="project-card-footer">
+            <span class="project-lang lang-js">JavaScript</span>
+            <span class="project-stars">⭐ 37</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-card-title">알고리즘 스터디</div>
+          <div class="project-card-desc">백준 / 프로그래머스 문제 풀이 모음. 자료구조·그래프·DP 분류 정리.</div>
+          <div class="project-card-footer">
+            <span class="project-lang lang-py">Python</span>
+            <span class="project-stars">⭐ 9</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-card-title">UI 컴포넌트 라이브러리</div>
+          <div class="project-card-desc">재사용 가능한 버튼, 모달, 카드 등 UI 컴포넌트 모음 및 문서화.</div>
+          <div class="project-card-footer">
+            <span class="project-lang lang-ts">TypeScript</span>
+            <span class="project-stars">⭐ 62</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-card-title">프로필 카드 생성기</div>
+          <div class="project-card-desc">이 카드처럼 편집 가능한 프로필 카드를 생성하고 공유할 수 있는 툴.</div>
+          <div class="project-card-footer">
+            <span class="project-lang lang-html">HTML/CSS</span>
+            <span class="project-stars">⭐ 31</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="card">
     <div class="card-header"></div>
@@ -273,7 +495,6 @@
         <img id="avatar-img" alt="프로필 사진" />
         <span id="avatar-initials">U</span>
       </div>
-      <div class="online-badge"></div>
       <input type="file" id="avatar-upload" accept="image/*" style="display:none" />
     </div>
 
@@ -302,6 +523,10 @@
         <div class="stat">
           <span class="stat-value">312</span>
           <span class="stat-label">팔로잉</span>
+        </div>
+        <div class="stat clickable" id="projects-stat" title="프로젝트 목록 보기">
+          <span class="stat-value">8</span>
+          <span class="stat-label">프로젝트</span>
         </div>
       </div>
 
@@ -384,6 +609,27 @@
 
       editPanel.classList.remove('open');
       editBtn.textContent = '편집';
+    });
+
+    // 프로젝트 모달
+    const projectsStat  = document.getElementById('projects-stat');
+    const projectsModal = document.getElementById('projects-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+
+    projectsStat.addEventListener('click', () => {
+      projectsModal.classList.add('open');
+    });
+
+    modalCloseBtn.addEventListener('click', () => {
+      projectsModal.classList.remove('open');
+    });
+
+    projectsModal.addEventListener('click', (e) => {
+      if (e.target === projectsModal) projectsModal.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') projectsModal.classList.remove('open');
     });
 
     // 아바타 클릭 → 파일 업로드
